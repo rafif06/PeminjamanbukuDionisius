@@ -1,0 +1,99 @@
+import java.util.Scanner;
+
+class Buku {
+    private String isbn;
+    private String judul;
+
+    public Buku(String isbn, String judul) {
+        this.isbn = isbn;
+        this.judul = judul;
+    }
+
+    public String getIsbn() {
+        return isbn;
+    }
+
+    public String getJudul() {
+        return judul;
+    }
+}
+
+
+class Mahasiswa {
+    private String nim;
+    private String nama;
+
+  
+    private Buku[] daftarPinjaman = new Buku[10];
+    private int jumlahPinjam = 0;
+
+    public Mahasiswa(String nim, String nama) {
+        this.nim = nim;
+        this.nama = nama;
+    }
+
+    
+    public void pinjam(Buku buku) {
+        if (jumlahPinjam < daftarPinjaman.length) {
+            daftarPinjaman[jumlahPinjam] = buku;
+            jumlahPinjam++;
+        } else {
+            System.out.println("Maksimal buku sudah tercapai!");
+        }
+    }
+
+   
+    public void cetak() {
+        System.out.println("=================================================");
+        System.out.println("Nim   : " + nim);
+        System.out.println("Nama  : " + nama);
+        System.out.println("-------------------------------------------------");
+        System.out.println("| No |      ISBN      |          Judul         |");
+        System.out.println("-------------------------------------------------");
+
+        for (int i = 0; i < jumlahPinjam; i++) {
+            System.out.printf("| %-2d | %-13s | %-23s |\n",
+                    (i + 1),
+                    daftarPinjaman[i].getIsbn(),
+                    daftarPinjaman[i].getJudul());
+        }
+
+        System.out.println("-------------------------------------------------");
+    }
+}
+
+
+public class Pinjam{
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+
+        System.out.print("Masukkan NIM   : ");
+        String nim = in.nextLine();
+
+        System.out.print("Masukkan Nama  : ");
+        String nama = in.nextLine();
+
+        Mahasiswa mhs = new Mahasiswa(nim, nama);
+
+       
+        while (true) {
+            System.out.print("Masukkan ISBN buku   : ");
+            String isbn = in.nextLine();
+
+            System.out.print("Masukkan Judul buku  : ");
+            String judul = in.nextLine();
+
+            mhs.pinjam(new Buku(isbn, judul));
+
+            System.out.print("Tambah buku lagi? (y/n): ");
+            String pilih = in.nextLine();
+
+            if (pilih.equalsIgnoreCase("n")) {
+                break;
+            }
+        }
+
+        // cetak hasil
+        mhs.cetak();
+    }
+}
